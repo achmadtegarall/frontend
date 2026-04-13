@@ -1,0 +1,222 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.required::after {
+    content: " *";
+    color: #e53935;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: #1a73e8;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0d62d9;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #f1f3f4;
+    color: #444;
+}
+
+.btn-secondary:hover {
+    background-color: #e4e6e8;
+}
+
+.btn-danger {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #e31b0c;
+}
+
+.btn-success {
+    background-color: #4caf50;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #3d8b40;
+}
+
+.info-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.highlight {
+    background-color: #e8f0fe;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border-left: 4px solid #1a73e8;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* SweetAlert Custom Styles */
+.premium-swal-confirm-button {
+    padding: 12px 45px !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    min-width: 150px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.premium-validation-popup {
+    border-radius: 16px !important;
+    padding: 1.5rem !important;
+    width: 90% !important;
+    max-width: 320px !important;
+}
+
+    .premium-swal-confirm-button {
+        padding: 15px 60px !important;
+        font-size: 1.3rem !important;
+    }
+
+
+.premium-swal-cancel-button {
+    background-color: #dc3545 !important;
+    color: white !important;
+    padding: 12px 45px !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    min-width: 150px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    border: none !important;
+}
+
+.swal2-actions {
+    gap: 30px !important; /* Spacing between Cancel and Continue */
+}
+
+@media (min-width: 769px) {
+    .premium-swal-cancel-button {
+        padding: 15px 60px !important;
+        font-size: 1.3rem !important;
+    }
+}
+    
+    .premium-validation-popup [style*="font-size: 22px"] {
+        font-size: 36px !important;
+    }
+    
+    .premium-validation-popup [style*="font-size: 16px"] {
+        font-size: 22px !important;
+    }
+    
+    .premium-swal-confirm-button {
+        padding: 15px 60px !important;
+        font-size: 1.3rem !important;
+    }
+
+
+/* Source Selection Popup Responsive Styles */
+.source-options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 35px auto;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.source-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.source-option:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.source-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #004999;
+}
+
+@media (min-width: 769px) {
+    .source-options-container {
+        flex-direction: row;
+        gap: 40px !important; 
+    }
+}

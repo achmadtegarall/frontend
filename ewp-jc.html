@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Working Permit Form - JC1 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px solid #ffcc00;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 25px;
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #0056b3;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            background: #eef5ff;
+            padding: 8px;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px 15px;
+        }
+
+        .form-group {
+            flex: 1 0 300px;
+            padding: 0 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d9e6;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: #f9fbfd;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+            background-color: white;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-table th {
+            background-color: #f1f5fd;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #0056b3;
+            border-bottom: 2px solid #d1d9e6;
+        }
+
+        .activity-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .activity-table tr:hover {
+            background-color: #f9fbfd;
+        }
+
+        .time-input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #d1d9e6;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .workers-section .form-row {
+            align-items: flex-end;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: #0056b3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #004494;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 86, 179, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .btn-add:hover {
+            background-color: #218838;
+        }
+
+        .btn-remove {
+            background-color: #dc3545;
+            color: white;
+            padding: 8px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+        }
+
+        .btn-remove:hover {
+            background-color: #c82333;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .required::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .data-center-option {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: #eef5ff;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #d1d9e6;
+        }
+
+        .data-center-option input {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .form-group {
+                flex: 1 0 100%;
+            }
+
+            .activity-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .form-footer {
+                flex-direction: column;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            margin-right: 10px;
+            color: #ffcc00;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-hard-hat logo-icon"></i>
+                <h1>ELECTRONIC WORKING PERMIT FORM</h1>
+            </div>
+            <p>JC1 Data Center - 2025</p>
+        </div>
+
+        <div class="form-container">
+            <form id="ewpForm">
+                <!-- Requester Information Section -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Requester Information</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="requestDate" class="required">Request Date</label>
+                            <input type="date" id="requestDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company" class="required">Company</label>
+                            <input type="text" id="company" class="form-control" placeholder="Enter company name"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="picName" class="required">PIC Name</label>
+                            <input type="text" id="picName" class="form-control" placeholder="Person in charge name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="required">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="pic@company.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+62 812-3456-7890" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vendor" class="required">Vendor/Contractor</label>
+                            <input type="text" id="vendor" class="form-control" placeholder="Vendor or contractor name"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Work Details Section -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Work Details</span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Category (choose one)</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="radio" id="cat-electrical" name="category" value="Electrical" required>
+                                    <label for="cat-electrical">Electrical</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" id="cat-mechanical" name="category" value="Mechanical">
+                                    <label for="cat-mechanical">Mechanical</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" id="cat-civil" name="category" value="Civil">
+                                    <label for="cat-civil">Civil</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" id="cat-it" name="category" value="IT">
+                                    <label for="cat-it">IT</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="radio" id="cat-other" name="category" value="Other">
+                                    <label for="cat-other">Other</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workDetail" class="required">Working Detail</label>
+                            <textarea id="workDetail" class="form-control" rows="3"
+                                placeholder="Describe the work to be performed" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="numWorkers" class="required">No. of Workers</label>
+                            <input type="number" id="numWorkers" class="form-control" min="1" max="50" value="1"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="floor" class="required">Floor</label>
+                            <input type="text" id="floor" class="form-control" placeholder="e.g., Ground Floor, Level 3"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="workArea" class="required">Working Area</label>
+                            <input type="text" id="workArea" class="form-control"
+                                placeholder="Specific area where work will be done" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="required">Data Center Location (choose one)</label>
+                            <div class="data-center-option">
+                                <input type="radio" id="location-jc1" name="location" value="JC1 Cibitung" checked
+                                    required>
+                                <label for="location-jc1">JC1 Cibitung</label>
+                            </div>
+                            <p class="info-text">Currently only JC1 Cibitung is available for selection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Schedule Section -->
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Activity Schedule (max. 7 days)</span>
+                    </div>
+
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Date</th>
+                                <th>Start Hour</th>
+                                <th>End Hour</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monday</td>
+                                <td><input type="date" class="time-input" id="monday-date"></td>
+                                <td><input type="time" class="time-input" id="monday-start"></td>
+                                <td><input type="time" class="time-input" id="monday-end"></td>
+                            </tr>
+                            <tr>
+                                <td>Tuesday</td>
+                                <td><input type="date" class="time-input" id="tuesday-date"></td>
+                                <td><input type="time" class="time-input" id="tuesday-start"></td>
+                                <td><input type="time" class="time-input" id="tuesday-end"></td>
+                            </tr>
+                            <tr>
+                                <td>Wednesday</td>
+                                <td><input type="date" class="time-input" id="wednesday-date"></td>
+                                <td><input type="time" class="time-input" id="wednesday-start"></td>
+                                <td><input type="time" class="time-input" id="wednesday-end"></td>
+                            </tr>
+                            <tr>
+                                <td>Thursday</td>
+                                <td><input type="date" class="time-input" id="thursday-date"></td>
+                                <td><input type="time" class="time-input" id="thursday-start"></td>
+                                <td><input type="time" class="time-input" id="thursday-end"></td>
+                            </tr>
+                            <tr>
+                                <td>Friday</td>
+                                <td><input type="date" class="time-input" id="friday-date"></td>
+                                <td><input type="time" class="time-input" id="friday-start"></td>
+                                <td><input type="time" class="time-input" id="friday-end"></td>
+                            </tr>
+                            <tr>
+                                <td>Saturday</td>
+                                <td><input type="date" class="time-input" id="saturday-date"></td>
+                                <td><input type="time" class="time-input" id="saturday-start"></td>
+                                <td><input type="time" class="time-input" id="saturday-end"></td>
+                            </tr>
+                            <tr>
+                                <td>Sunday</td>
+                                <td><input type="date" class="time-input" id="sunday-date"></td>
+                                <td><input type="time" class="time-input" id="sunday-start"></td>
+                                <td><input type="time" class="time-input" id="sunday-end"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="info-text">Note: Please fill only the dates and times when work will actually be performed
+                    </p>
+                </div>
+
+                <!-- Workers List Section -->
+                <div class="form-section workers-section">
+                    <div class="section-title">
+                        <i class="fas fa-users"></i>
+                        <span>List of Workers</span>
+                    </div>
+
+                    <div id="workersContainer">
+                        <div class="form-row worker-row">
+                            <div class="form-group">
+                                <label class="required">Worker Name</label>
+                                <input type="text" class="form-control worker-name" placeholder="Full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">ID Card Number</label>
+                                <input type="text" class="form-control worker-id" placeholder="ID card/KTP number"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">Phone Number</label>
+                                <input type="tel" class="form-control worker-phone" placeholder="Worker's phone number"
+                                    required>
+                            </div>
+
+                            <div class="form-group" style="flex: 0 0 auto;">
+                                <button type="button" class="btn btn-remove remove-worker" style="margin-top: 24px;"
+                                    disabled>
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <button type="button" id="addWorker" class="btn btn-add">
+                                <i class="fas fa-plus"></i> Add Another Worker
+                            </button>
+                            <p class="info-text">Number of workers will automatically match the count above</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit EWP Form
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set today's date as default for request date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('requestDate').value = today;
+
+            // Set default dates for the next 7 days
+            const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+            const todayObj = new Date();
+
+            days.forEach((day, index) => {
+                const dateInput = document.getElementById(`${day}-date`);
+                const nextDate = new Date(todayObj);
+                nextDate.setDate(todayObj.getDate() + index);
+                dateInput.value = nextDate.toISOString().split('T')[0];
+
+                // Set default working hours (9 AM to 5 PM)
+                document.getElementById(`${day}-start`).value = '09:00';
+                document.getElementById(`${day}-end`).value = '17:00';
+            });
+
+            // Add worker functionality
+            const addWorkerBtn = document.getElementById('addWorker');
+            const workersContainer = document.getElementById('workersContainer');
+            const numWorkersInput = document.getElementById('numWorkers');
+
+            addWorkerBtn.addEventListener('click', function () {
+                addWorkerRow();
+                updateWorkerCount();
+            });
+
+            // Update worker rows based on number of workers input
+            numWorkersInput.addEventListener('change', updateWorkerRows);
+
+            // Remove worker functionality (event delegation)
+            workersContainer.addEventListener('click', function (e) {
+                if (e.target.closest('.remove-worker')) {
+                    const workerRow = e.target.closest('.worker-row');
+                    if (workerRow && !workerRow.hasAttribute('data-first-row')) {
+                        workerRow.remove();
+                        updateWorkerCount();
+                    }
+                }
+            });
+
+            // Form submission
+            document.getElementById('ewpForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Basic validation
+                let valid = true;
+                const requiredFields = document.querySelectorAll('#ewpForm [required]');
+
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.style.borderColor = '#dc3545';
+                        valid = false;
+                    } else {
+                        field.style.borderColor = '#d1d9e6';
+                    }
+                });
+
+                // Check worker count matches
+                const workerRows = document.querySelectorAll('.worker-row').length;
+                const expectedWorkers = parseInt(numWorkersInput.value);
+
+                if (workerRows !== expectedWorkers) {
+                    alert(`Number of workers (${workerRows}) does not match the specified count (${expectedWorkers}). Please add or remove workers.`);
+                    valid = false;
+                }
+
+                if (valid) {
+                    // In a real application, you would submit to a server here
+                    alert('EWP Form submitted successfully! A confirmation email will be sent.');
+                    // Uncomment the next line to actually submit the form
+                    // this.submit();
+                } else {
+                    alert('Please fill all required fields correctly.');
+                }
+            });
+
+            // Form reset
+            document.getElementById('ewpForm').addEventListener('reset', function () {
+                // Reset all inputs to default
+                setTimeout(() => {
+                    document.getElementById('requestDate').value = today;
+                    updateWorkerRows();
+                }, 0);
+            });
+
+            // Initialize with correct number of workers
+            updateWorkerRows();
+
+            // Functions
+            function addWorkerRow() {
+                const workerRow = document.querySelector('.worker-row').cloneNode(true);
+                const inputs = workerRow.querySelectorAll('input');
+
+                // Clear values
+                inputs.forEach(input => input.value = '');
+
+                // Enable remove button
+                const removeBtn = workerRow.querySelector('.remove-worker');
+                removeBtn.disabled = false;
+
+                // Mark as not first row
+                workerRow.removeAttribute('data-first-row');
+
+                workersContainer.appendChild(workerRow);
+            }
+
+            function updateWorkerRows() {
+                const currentRows = document.querySelectorAll('.worker-row').length;
+                const targetRows = parseInt(numWorkersInput.value);
+
+                if (targetRows < 1) {
+                    numWorkersInput.value = 1;
+                    return;
+                }
+
+                if (targetRows > currentRows) {
+                    // Add rows
+                    const rowsToAdd = targetRows - currentRows;
+                    for (let i = 0; i < rowsToAdd; i++) {
+                        addWorkerRow();
+                    }
+                } else if (targetRows < currentRows) {
+                    // Remove rows (but keep at least one)
+                    const rowsToRemove = currentRows - targetRows;
+                    const rows = document.querySelectorAll('.worker-row');
+
+                    for (let i = 0; i < rowsToRemove; i++) {
+                        const row = rows[rows.length - 1 - i];
+                        if (!row.hasAttribute('data-first-row')) {
+                            row.remove();
+                        }
+                    }
+                }
+
+                updateWorkerCount();
+            }
+
+            function updateWorkerCount() {
+                const workerRows = document.querySelectorAll('.worker-row').length;
+                numWorkersInput.value = workerRows;
+            }
+        });
+    </script>
+</body>
+
+</html>
